@@ -1,0 +1,30 @@
+# Large model weights & native binaries
+*.gguf
+*.exe
+*.dll
+bin/
+
+# Build & dependency outputs
+target/
+desktop/node_modules/
+desktop/dist/
+desktop/src-tauri/target/
+launcher/target/
+
+# Runtime state, logs & user profiles
+logs/
+Qwen4_Workspace/
+*.log
+*.csv
+*.db
+*.db-wal
+*.db-shm
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.serena/
+.playwright-mcp/

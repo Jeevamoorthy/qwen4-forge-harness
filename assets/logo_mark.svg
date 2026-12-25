@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="56" fill="#111113"/>
+  <rect x="1.5" y="1.5" width="253" height="253" rx="54.5" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="3"/>
+  <!-- Architectural forged Q mark: chamfered square ring + sharp diagonal chisel slash -->
+  <path d="M84 58 H172 L198 84 V146 L172 172 H144 L144 140 H164 L166 138 V92 L164 90 H92 L90 92 V164 L92 166 H112 V198 H84 L58 172 V84 Z" fill="#F4F4F5"/>
+  <!-- Crisp terracotta forge tail / keystroke bar -->
+  <path d="M132 132 L162 132 L202 172 L202 202 L172 202 Z" fill="#D96B43"/>
+</svg>

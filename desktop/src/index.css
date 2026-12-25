@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #0f0f10;
+  --bg-elevated: #141416;
+  --bg-card: #1a1a1d;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 255, 255, 0.08);
+  --bg-user: #222226;
+  --bg-glass: rgba(15, 15, 16, 0.82);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --text: #ededee;
+  --text-muted: #a1a1aa;
+  --text-dim: #6e6e77;
+  --accent: #d96b43;
+  --accent-soft: rgba(217, 107, 67, 0.14);
+  --send-bg: #f4f4f5;
+  --send-fg: #111113;
+  --success: #4ade80;
+  --warn: #eab308;
+  --danger: #f87171;
+  --diff-add-bg: rgba(74, 222, 128, 0.11);
+  --diff-del-bg: rgba(248, 113, 113, 0.12);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-elevated: #f7f7f5;
+  --bg-card: #f2f2ef;
+  --bg-hover: rgba(0, 0, 0, 0.045);
+  --bg-active: rgba(0, 0, 0, 0.07);
+  --bg-user: #eaf2fb;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --border: #e6e6e3;
+  --border-strong: #d4d4cf;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --text-dim: #8a8a93;
+  --accent: #c85a32;
+  --accent-soft: rgba(200, 90, 50, 0.1);
+  --send-bg: #18181b;
+  --send-fg: #fafafa;
+  --success: #16a34a;
+  --warn: #ca8a04;
+  --danger: #dc2626;
+  --diff-add-bg: rgba(22, 163, 74, 0.09);
+  --diff-del-bg: rgba(220, 38, 38, 0.09);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13.5px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.heading-tight {
+  letter-spacing: -0.02em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.pressable {
+  transition: transform 90ms ease-out, background-color 120ms ease, opacity 120ms ease, color 120ms ease;
+}
+.pressable:active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable {
+    transition: opacity 120ms ease !important;
+    transform: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+ 
+.forge-welcome { position: relative; isolation: isolate; }
+.forge-welcome::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: min(540px, 90%); height: 300px; top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  background: radial-gradient(ellipse, var(--accent-soft), transparent 70%);
+}
+.forge-emblem {
+  padding: 12px; border: 1px solid var(--border-strong); border-radius: 22px;
+  background: var(--bg-card); box-shadow: 0 8px 32px var(--accent-soft);
+  animation: forge-arrive 450ms ease-out both;
+}
+.forge-eyebrow { color: var(--accent); font-size: 10px; font-weight: 650; letter-spacing: .17em; }
+.forge-heading { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -.045em; line-height: 1.25; margin-top: 6px; }
+.forge-suggestions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(380px, 100%); }
+.forge-suggestions button {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  border: 1px solid var(--border-strong); background: var(--bg-elevated);
+  padding: 10px 13px; border-radius: 12px; text-align: left;
+  color: var(--text-muted); transition: background 150ms, border-color 150ms, transform 150ms;
+}
+.forge-suggestions button:hover { background: var(--bg-card); border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+.forge-suggestions button span:last-child { color: var(--accent); }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@keyframes forge-arrive { from { opacity: 0; transform: translateY(6px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .forge-emblem { animation: none; }
+  .forge-suggestions button { transition: none; transform: none !important; }
+}

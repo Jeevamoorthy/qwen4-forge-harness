@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A855F7"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" rx="16" fill="url(#pbg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="48" y="48" fill="#F8FAFC" font-size="18" font-weight="700">Browser Plugin Protocol v4 &amp; Permission Tiers</text>
+  <text x="48" y="70" fill="#94A3B8" font-size="12">Single-owner WebView2 / Playwright CDP bridge with generation-aware @eN references</text>
+
+  <!-- Node 1: Agent Harness -->
+  <rect x="48" y="122" width="220" height="190" rx="12" fill="#0D1528" stroke="#22D3EE" stroke-width="1.3"/>
+  <text x="70" y="152" fill="#22D3EE" font-size="12" font-weight="700">1. AGENT HARNESS</text>
+  <text x="70" y="176" fill="#E2E8F0" font-size="12" font-weight="600">src/agent.rs + QEE</text>
+  <line x1="70" y1="190" x2="246" y2="190" stroke="#1E293B"/>
+  <text x="70" y="214" fill="#CBD5E1" font-size="11">• Explicit tabID required</text>
+  <text x="70" y="236" fill="#CBD5E1" font-size="11">• tools.search("browser")</text>
+  <text x="70" y="258" fill="#CBD5E1" font-size="11">• Zero blind retries</text>
+  <text x="70" y="280" fill="#CBD5E1" font-size="11">• Untrusted DOM framing</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="268" y1="217" x2="332" y2="217" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrCyan)"/>
+  <text x="275" y="206" fill="#67E8F9" font-size="9.5" font-weight="600">/plugin/*</text>
+
+  <!-- Node 2: Attachment Registry -->
+  <rect x="336" y="122" width="244" height="190" rx="12" fill="#0D1528" stroke="#818CF8" stroke-width="1.3"/>
+  <text x="358" y="152" fill="#818CF8" font-size="12" font-weight="700">2. CONNECTION REGISTRY</text>
+  <text x="358" y="176" fill="#E2E8F0" font-size="12" font-weight="600">src/browser_plugin/</text>
+  <line x1="358" y1="190" x2="558" y2="190" stroke="#1E293B"/>
+  <text x="358" y="214" fill="#CBD5E1" font-size="11">• PROTOCOL_VERSION = 4</text>
+  <text x="358" y="236" fill="#CBD5E1" font-size="11">• Retires old host (REPLACED)</text>
+  <text x="358" y="258" fill="#CBD5E1" font-size="11">• Rejects STALE_STATE</text>
+  <text x="358" y="280" fill="#CBD5E1" font-size="11">• Detach cancels in-flight ops</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="580" y1="217" x2="644" y2="217" stroke="#A855F7" stroke-width="2" marker-end="url(#arrPurple)"/>
+  <text x="588" y="206" fill="#D8B4FE" font-size="9.5" font-weight="600">guardrail</text>
+
+  <!-- Node 3: Permission Tiers -->
+  <rect x="648" y="122" width="232" height="190" rx="12" fill="#0D1528" stroke="#A855F7" stroke-width="1.3"/>
+  <text x="670" y="152" fill="#C084FC" font-size="12" font-weight="700">3. PERMISSION TIERS</text>
+  <rect x="670" y="170" width="188" height="36" rx="7" fill="#064E3B" opacity="0.4" stroke="#10B981" stroke-width="0.8"/>
+  <text x="682" y="192" fill="#6EE7B7" font-size="11" font-weight="600">ALLOW: snapshot, tabs, wait</text>
+
+  <rect x="670" y="216" width="188" height="36" rx="7" fill="#78350F" opacity="0.4" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="682" y="238" fill="#FDE68A" font-size="11" font-weight="600">CONFIRM: click, fill, navigate</text>
+
+  <rect x="670" y="262" width="188" height="36" rx="7" fill="#7F1D1D" opacity="0.4" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="682" y="284" fill="#FCA5A5" font-size="11" font-weight="600">DENY: evaluate, files.upload</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="880" y1="217" x2="942" y2="217" stroke="#34D399" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="893" y="206" fill="#6EE7B7" font-size="9.5" font-weight="600">CDP</text>
+
+  <!-- Node 4: Runtime Browser -->
+  <rect x="946" y="122" width="206" height="190" rx="12" fill="#0D1528" stroke="#34D399" stroke-width="1.3"/>
+  <text x="968" y="152" fill="#34D399" font-size="12" font-weight="700">4. BROWSER RUNTIME</text>
+  <text x="968" y="176" fill="#E2E8F0" font-size="12" font-weight="600">desktop/browser/</text>
+  <line x1="968" y1="190" x2="1130" y2="190" stroke="#1E293B"/>
+  <text x="968" y="214" fill="#CBD5E1" font-size="11">• dom_snapshot.js (@eN)</text>
+  <text x="968" y="236" fill="#CBD5E1" font-size="11">• dom_actions.js</text>
+  <text x="968" y="258" fill="#CBD5E1" font-size="11">• STALE_REF detection</text>
+  <text x="968" y="280" fill="#CBD5E1" font-size="11">• Password fields masked</text>
+
+  <!-- Bottom Guarantee Bar -->
+  <rect x="48" y="346" width="1104" height="44" rx="10" fill="#11192C" stroke="#1E293B"/>
+  <text x="72" y="373" fill="#94A3B8" font-size="11.5">
+    <tspan fill="#22D3EE" font-weight="700">Auth Header:</tspan> X-Forge-Browser-Token ·
+    <tspan fill="#A855F7" font-weight="700"> Loopback Only:</tspan> 127.0.0.1 ·
+    <tspan fill="#34D399" font-weight="700"> Session Persistence:</tspan> Qwen4_Workspace/embedded_browser_profile ·
+    <tspan fill="#FBBF24" font-weight="700"> Tested:</tspan> cargo test + node tests
+  </text>
+</svg>

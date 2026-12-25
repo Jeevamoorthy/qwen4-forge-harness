@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "terminal": {
+      "command": ".\\target\\release\\qwen4-pane.exe",
+      "args": ["mcp"],
+      "env": { "QWEN4_ROOT": "." }
+    },
+    "context-mode": {
+      "command": "context-mode",
+      "args": ["server"]
+    },
+    "serena": {
+      "command": "serena",
+      "args": ["start-mcp-server", "--open-web-dashboard", "false"]
+    },
+    "graphify": {
+      "command": "graphify-mcp",
+      "args": []
+    }
+  }
+}
